@@ -1,0 +1,61 @@
+-- Services
+local TweenService = game:GetService("TweenService")
+
+-- GUI Setup
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "UltimateLoadingScreen"
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Fullscreen Background
+local background = Instance.new("Frame")
+background.Size = UDim2.new(1, 0, 1, 0)
+background.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+background.Parent = screenGui
+
+-- Loading Logo
+local logo = Instance.new("ImageLabel")
+logo.Name = "LoadingLogo"
+logo.Size = UDim2.new(0, 150, 0, 150)
+logo.Position = UDim2.new(0.5, -75, 0.25, -75)
+logo.BackgroundTransparency = 1
+logo.Image = "rbxassetid://YOUR_IMAGE_ID" -- Replace with your uploaded egg logo ID
+logo.Parent = background
+
+-- Animate Logo: Bobbing Motion
+local bobTween = TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+TweenService:Create(logo, bobTween, {Position = UDim2.new(0.5, -75, 0.23, -75)}):Play()
+
+-- Main Loading Text
+local loadingText = Instance.new("TextLabel")
+loadingText.Size = UDim2.new(1, 0, 0, 60)
+loadingText.Position = UDim2.new(0, 0, 0.55, 0)
+loadingText.BackgroundTransparency = 1
+loadingText.Text = "PLEASE WAIT SCRIPT IS LOADING......"
+loadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
+loadingText.Font = Enum.Font.GothamBold
+loadingText.TextScaled = true
+loadingText.Parent = background
+
+-- Percentage Display
+local percentText = Instance.new("TextLabel")
+percentText.Size = UDim2.new(1, 0, 0, 50)
+percentText.Position = UDim2.new(0, 0, 0.63, 0)
+percentText.BackgroundTransparency = 1
+percentText.TextColor3 = Color3.fromRGB(0, 255, 255)
+percentText.Font = Enum.Font.Gotham
+percentText.TextScaled = true
+percentText.Text = "Loading... 0%"
+percentText.Parent = background
+
+-- Simulate Slow Loading
+for i = 1, 100 do
+	percentText.Text = "Loading... " .. i .. "%"
+	wait(0.08 + math.random() * 0.04) -- Slow and varied speed
+end
+
+percentText.Text = "Loaded 100% ✅"
+
+-- Stays visible (doesn't close automatically)
+-- You can manually remove with a button later or script it to close when needed
